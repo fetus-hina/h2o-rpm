@@ -1,3 +1,10 @@
+* Thu Nov 12 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261111.0.d19f742b0
+- Update H2O to revision d19f742b00a4bb71207524f2eed99464854d24cd
+  - http3client: free the origin URL after disposing the connection
+  - http3: schedule sending after running delayed work
+  - http3: send STOP_SENDING with H3_NO_ERROR after an early response
+  - update picotls and quicly (Nov 11 2026)
+
 * Tue Nov 10 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261110.0.c2fc50698
 - Update H2O to revision c2fc50698d9781b7f27f1996b05ae039722aca0b
   - Tag QUIC session tickets after the transport parameters are final
