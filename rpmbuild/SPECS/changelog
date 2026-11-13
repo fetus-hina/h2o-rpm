@@ -1,3 +1,17 @@
+* Sat Nov 14 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261114.0.cea54ee18
+- Update H2O to revision cea54ee18f290cf66a59e17f06b5877ae6996638
+  - mruby: do not call get_ptls when the connection does not provide it
+  - http2: ignore casper keys that are out of range, and rebuild the cookie after merging
+  - htpasswd.rb: respond with 401 to malformed credentials
+  - http3: reject the request when the upstream refuses the stream
+  - http3client: do not spin when the stream ends inside a frame before the response headers
+  - http2: discard request trailers, and reset the stream when they are malformed
+  - http1, http2: send the server preface only once on h2c upgrade, and set I/O timeout when writing 1xx and upgrade responses
+  - http2client: reject CONTINUATION frames on a stream other than that of the preceding HEADERS frame
+  - fastcgi: do not reuse the connection when the response ends before the request is sent
+  - headers: let the early hints handler inherit request handling attributes of the next handler
+  - file: fail the response instead of aborting when a file being decompressed is corrupt
+
 * Thu Nov 12 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261111.0.d19f742b0
 - Update H2O to revision d19f742b00a4bb71207524f2eed99464854d24cd
   - http3client: free the origin URL after disposing the connection
