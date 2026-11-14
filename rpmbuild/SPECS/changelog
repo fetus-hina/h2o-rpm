@@ -1,3 +1,10 @@
+* Sat Nov 14 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261114.1.d3e43fcf0
+- Update H2O to revision d3e43fcf00c3e6b17826b95d2d362d646185918a
+  - http2client: reject HEADERS frames received after the response has ended
+  - http3: treat the receipt of reserved HTTP/2 frame types as a connection error
+  - http1client: apply I/O timeout to the response body after the request is sent
+  - httpclient: limit the number of informational responses to 10 per request
+
 * Sat Nov 14 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261114.0.cea54ee18
 - Update H2O to revision cea54ee18f290cf66a59e17f06b5877ae6996638
   - mruby: do not call get_ptls when the connection does not provide it
