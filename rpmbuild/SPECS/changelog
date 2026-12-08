@@ -1,3 +1,29 @@
+* Tue Dec 08 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261208.0.52a347613
+- Update H2O to revision 52a347613224200d184b8272815bc5fa8cdd5878
+  - http1client: fix buffer overflow when building CONNECT requests with a long authority
+  - httpclient: enforce response framing (content-length / transfer-encoding) in the HTTP/1, HTTP/2 and HTTP/3 clients
+  - mruby: dispose the subrequest when the generator is disposed before response shortcut starts
+  - Expose verified client certificates to handlers and backends
+  - proxy: refuse paths that the origin might resolve above the configured path
+  - http2client: bound the size of the header block received from upstream
+  - fix stack overflow on deployments with shallow stacks (e.g., musl)
+  - headers: do not empty the inherited list of commands when appending to it
+  - fastcgi, mruby: do not map request headers containing underscores to CGI variables, and join same-name headers into one parameter
+  - resolve relative URLs against a slash-prefixed base when the request path lacks one
+  - file: give H2O_FILE_FLAG_IO_URING a bit of its own
+  - proxy: do not forward data following an upgrade request that is not tunneled
+  - server-timing: fix assertion failure on HTTP/1.1 requests with a body
+  - http3: remove assertion that contradicts the check for a closed datagram flow
+  - connect: fix assertion failure when a connection attempt fails before the attempt delay
+  - connect: do not send datagrams after the UDP socket is closed
+  - proxy: fix use-after-free in on_body_piped when the generator is disposed
+  - http1client: do not reuse connections after an error
+  - fix buffer overrun when building PROXY protocol header with IPv6 zone IDs
+  - http1: fix use-after-free when connecting to upstream fails synchronously for a tunnel request
+  - http2: ignore expect when the request has no body
+  - update picotls and quicly (Dce 8 2026)
+  - t/50reverse-proxy-origin-path.t: use `%%2F` in paths expected to be forwarded as received
+
 * Wed Dec 02 2026 AIZAWA Hina <hina@fetus.jp> - 2.3.0-1.git20261202.0.18a1f0f0d
 - Update H2O to revision 18a1f0f0d08eafc648af9373b088a364ed29e61b
   - resolve pedantic concern that h2olog is configured to be sent over TLS
